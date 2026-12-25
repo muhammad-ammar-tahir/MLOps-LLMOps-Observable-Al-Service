@@ -1,10 +1,10 @@
-import os
 from typing import Annotated
 
 from fastapi import FastAPI
 from pydantic import BaseModel, StringConstraints
 
-from .classifier import BASELINE, predict, validate_version
+from .approval import approved_version
+from .classifier import predict, validate_version
 
 
 class Ticket(BaseModel):
@@ -14,7 +14,10 @@ class Ticket(BaseModel):
     ]
 
 
-def create_app(model_version: str = BASELINE) -> FastAPI:
+def create_app(model_version: str | None = None) -> FastAPI:
+    # Explicit overrides are for isolated tests and staging only.
+    if model_version is None:
+        model_version = approved_version()
     validate_version(model_version)
     api = FastAPI(title="Support ticket router")
 
@@ -29,4 +32,4 @@ def create_app(model_version: str = BASELINE) -> FastAPI:
     return api
 
 
-app = create_app(os.getenv("MODEL_VERSION", BASELINE))
+app = create_app()

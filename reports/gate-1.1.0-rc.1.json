@@ -1,0 +1,22 @@
+{
+  "version": "1.1.0-rc.1",
+  "dataset": {
+    "file": "data/golden.csv",
+    "version": "1.0.0",
+    "sha256": "6918d8eac864f4442edf0a6acd840e94a9abe50d8aba5875f56fe4cb8e6303cf"
+  },
+  "case_count": 24,
+  "metrics": {
+    "accuracy": 0.7083333333333334,
+    "macro_f1": 0.6351674641148325
+  },
+  "thresholds": {
+    "accuracy": 0.85,
+    "macro_f1": 0.8
+  },
+  "decision": "FAIL",
+  "reasons": [
+    "accuracy 0.7083333333333334 < 0.85",
+    "macro_f1 0.6351674641148325 < 0.80"
+  ]
+}

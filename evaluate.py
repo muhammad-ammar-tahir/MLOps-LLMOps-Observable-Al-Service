@@ -18,6 +18,7 @@ REPORT = ROOT / "reports" / "golden_evaluation.json"
 LABELS = ["billing", "account_access", "technical_support", "shipping"]
 
 
+THRESHOLDS = {"accuracy": 0.85, "macro_f1": 0.80}
 DATASET_VERSION = "1.0.0"
 SHA256 = "6918d8eac864f4442edf0a6acd840e94a9abe50d8aba5875f56fe4cb8e6303cf"
 

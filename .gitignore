@@ -27,3 +27,6 @@ __pycache__/
 /*github*.txt
 /*guide*.md
 /*guide*.txt
+
+# Machine-local release approval
+/.release/

@@ -7,12 +7,11 @@ import sys
 from pathlib import Path
 
 from app.classifier import BASELINE, CANDIDATE, _RULES
-from evaluate import ROOT, evaluate_golden
+from evaluate import ROOT, THRESHOLDS, evaluate_golden
 
 STORE = ROOT / "mlflow_runs"
 EXPERIMENT = "support-ticket-routing"
 EXPORT = ROOT / "reports" / "evaluation.md"
-THRESHOLDS = {"accuracy": "0.85", "macro_f1": "0.80"}
 
 
 def tracking_uri(store):
@@ -42,7 +41,7 @@ def log_model(client, experiment_id, report, version, commit):
         "rules_in_priority_order": json.dumps(_RULES),
         "fallback": "technical_support",
         "account_access_route": "technical_support" if version == CANDIDATE else "account_access",
-        **{key + "_threshold": value for key, value in THRESHOLDS.items()},
+        **{key + "_threshold": f"{value:.2f}" for key, value in THRESHOLDS.items()},
     }
     artifacts = {
         "metrics.json": scores,

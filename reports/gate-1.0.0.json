@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "dataset": {
+    "file": "data/golden.csv",
+    "version": "1.0.0",
+    "sha256": "6918d8eac864f4442edf0a6acd840e94a9abe50d8aba5875f56fe4cb8e6303cf"
+  },
+  "case_count": 24,
+  "metrics": {
+    "accuracy": 0.9166666666666666,
+    "macro_f1": 0.9188311688311688
+  },
+  "thresholds": {
+    "accuracy": 0.85,
+    "macro_f1": 0.8
+  },
+  "decision": "PASS",
+  "reasons": [
+    "Both scores meet their minimums"
+  ]
+}
