@@ -1,0 +1,228 @@
+{
+  "count": 24,
+  "models": {
+    "1.0.0": {
+      "accuracy": 0.9166666666666666,
+      "macro_f1": 0.9188311688311688,
+      "per_class": {
+        "billing": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.9090909090909091,
+          "support": 6.0
+        },
+        "account_access": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.9090909090909091,
+          "support": 6.0
+        },
+        "technical_support": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1-score": 0.8571428571428571,
+          "support": 6.0
+        },
+        "shipping": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        }
+      }
+    },
+    "1.1.0-rc.1": {
+      "accuracy": 0.7083333333333334,
+      "macro_f1": 0.6351674641148325,
+      "per_class": {
+        "billing": {
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.9090909090909091,
+          "support": 6.0
+        },
+        "account_access": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 6.0
+        },
+        "technical_support": {
+          "precision": 0.46153846153846156,
+          "recall": 1.0,
+          "f1-score": 0.631578947368421,
+          "support": 6.0
+        },
+        "shipping": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        }
+      }
+    }
+  },
+  "candidate_minus_baseline": {
+    "accuracy": -0.20833333333333326,
+    "macro_f1": -0.2836637047163363
+  },
+  "regressions": [
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11"
+  ],
+  "improvements": [],
+  "predictions": [
+    {
+      "id": "G01",
+      "expected": "billing",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "G02",
+      "expected": "billing",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "G03",
+      "expected": "billing",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "G04",
+      "expected": "billing",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "G05",
+      "expected": "billing",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "G06",
+      "expected": "billing",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G07",
+      "expected": "account_access",
+      "1.0.0": "account_access",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G08",
+      "expected": "account_access",
+      "1.0.0": "account_access",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G09",
+      "expected": "account_access",
+      "1.0.0": "account_access",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G10",
+      "expected": "account_access",
+      "1.0.0": "account_access",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G11",
+      "expected": "account_access",
+      "1.0.0": "account_access",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G12",
+      "expected": "account_access",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G13",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G14",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G15",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G16",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G17",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G18",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "G19",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    },
+    {
+      "id": "G20",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    },
+    {
+      "id": "G21",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    },
+    {
+      "id": "G22",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    },
+    {
+      "id": "G23",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    },
+    {
+      "id": "G24",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    }
+  ],
+  "dataset": {
+    "file": "data/golden.csv",
+    "version": "1.0.0",
+    "sha256": "6918d8eac864f4442edf0a6acd840e94a9abe50d8aba5875f56fe4cb8e6303cf"
+  }
+}

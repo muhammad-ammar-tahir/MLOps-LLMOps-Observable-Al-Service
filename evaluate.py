@@ -1,7 +1,11 @@
-"""Run python evaluate.py to regenerate reports/evaluation.json offline."""
+"""Run python evaluate.py to regenerate reports/golden_evaluation.json offline."""
 
 import csv
+import hashlib
+import io
 import json
+import unicodedata
+from collections import Counter
 from pathlib import Path
 
 from sklearn.metrics import accuracy_score, classification_report
@@ -9,26 +13,48 @@ from sklearn.metrics import accuracy_score, classification_report
 from app.classifier import BASELINE, CANDIDATE, predict
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "eval" / "tickets.csv"
-REPORT = ROOT / "reports" / "evaluation.json"
+DATA = ROOT / "data" / "golden.csv"
+REPORT = ROOT / "reports" / "golden_evaluation.json"
 LABELS = ["billing", "account_access", "technical_support", "shipping"]
 
 
+DATASET_VERSION = "1.0.0"
+SHA256 = "6918d8eac864f4442edf0a6acd840e94a9abe50d8aba5875f56fe4cb8e6303cf"
+
+
 def load_cases(path=DATA):
-    with path.open(encoding="utf-8", newline="") as source:
-        cases = list(csv.DictReader(source))
-    seen = set()
-    for line, case in enumerate(cases, start=2):
-        case_id = (case.get("id") or "").strip()
-        text = (case.get("text") or "").strip()
-        if not case_id or case_id in seen or not 1 <= len(text) <= 1000:
-            raise ValueError(f"Invalid ID or ticket at line {line}")
-        if case.get("label") not in LABELS:
-            raise ValueError(f"Unknown label at line {line}")
-        seen.add(case_id)
-    if {case["label"] for case in cases} != set(LABELS):
-        raise ValueError("Dataset must cover all four categories")
+    raw = path.read_bytes()
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8"), newline=""), strict=True)
+    if reader.fieldnames != ["id", "text", "expected_label"]:
+        raise ValueError("Expected schema: id,text,expected_label")
+    ids, texts = set(), set()
+    cases = []
+    for row in reader:
+        if None in row or None in row.values():
+            raise ValueError(f"Wrong column count at line {reader.line_num}")
+        case_id = row["id"].strip()
+        text = row["text"].strip()
+        normalized = " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+        if not case_id or case_id in ids:
+            raise ValueError(f"Missing or duplicate ID at line {reader.line_num}")
+        if not 1 <= len(text) <= 1000 or normalized in texts:
+            raise ValueError(f"Invalid or duplicate text at line {reader.line_num}")
+        if row["expected_label"] not in LABELS:
+            raise ValueError(f"Unknown label at line {reader.line_num}")
+        ids.add(case_id)
+        texts.add(normalized)
+        cases.append({"id": case_id, "text": text, "label": row["expected_label"]})
+    if Counter(c["label"] for c in cases) != {label: 6 for label in LABELS}:
+        raise ValueError("Expected six cases per label")
+    if hashlib.sha256(raw).hexdigest() != SHA256:
+        raise ValueError(f"Checksum mismatch for frozen dataset {DATASET_VERSION}")
     return cases
+
+
+def evaluate_golden():
+    report = evaluate(load_cases())
+    report["dataset"] = {"file": "data/golden.csv", "version": DATASET_VERSION, "sha256": SHA256}
+    return report
 
 
 def evaluate(cases):
@@ -66,10 +92,14 @@ def evaluate(cases):
 
 
 if __name__ == "__main__":
-    report = evaluate(load_cases())
+    report = evaluate_golden()
     REPORT.parent.mkdir(exist_ok=True)
     REPORT.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print("Model          Accuracy  Macro-F1")
     for version, scores in report["models"].items():
-        print(f"{version} accuracy={scores['accuracy']:.4f} macro-F1={scores['macro_f1']:.4f}")
+        print(f"{version:<14} {scores['accuracy']:.4f}    {scores['macro_f1']:.4f}")
+        for row in report["predictions"]:
+            if row[version] != row["expected"]:
+                print(f"  {row['id']}: {row['expected']} -> {row[version]}")
     print("Regressions:", report["regressions"])
     print("Improvements:", report["improvements"])

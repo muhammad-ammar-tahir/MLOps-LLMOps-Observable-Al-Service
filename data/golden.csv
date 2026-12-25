@@ -1,0 +1,25 @@
+id,text,expected_label
+G01,Could you reissue my invoice with the tax broken out?,billing
+G02,I paid once but my bank shows a second charge.,billing
+G03,When will the refund reach my card?,billing
+G04,Please switch my subscription from monthly to annual.,billing
+G05,Why did my payment fail even though I have enough funds?,billing
+G06,The discount code didn't reduce the total at checkout.,billing
+G07,I need a new password because I can't remember mine.,account_access
+G08,It says my profile is locked after too many attempts.,account_access
+G09,How do I sign in with my new email address?,account_access
+G10,My 2FA codes stopped working after I changed phones.,account_access
+G11,The reset link expired before I could use it.,account_access
+G12,Can you help me regain access to my profile?,account_access
+G13,The desktop app crashes every time I open a spreadsheet.,technical_support
+G14,The video player shows a black screen but the audio works.,technical_support
+G15,Exporting a PDF gives me an error halfway through.,technical_support
+G16,Why does the mobile app keep freezing on startup?,technical_support
+G17,My saved changes disappear when I refresh the page.,technical_support
+G18,Search has been painfully slow since the last update.,technical_support
+G19,Can I reschedule my delivery for Saturday?,shipping
+G20,The tracking page says my box has been at the depot for a week.,shipping
+G21,My parcel went to the wrong building.,shipping
+G22,Can the courier call before arriving?,shipping
+G23,Has the replacement keyboard shipped yet?,shipping
+G24,Only one of the two boxes in my shipment arrived.,shipping

@@ -1,9 +1,11 @@
 import json
+from collections import Counter
+from unittest.mock import Mock
 
 import pytest
 
 from app.classifier import BASELINE, CANDIDATE
-from evaluate import REPORT, evaluate, load_cases
+from evaluate import DATA, LABELS, REPORT, evaluate, evaluate_golden, load_cases
 
 
 def test_known_scores_and_regression():
@@ -24,8 +26,7 @@ def test_known_scores_and_regression():
 
 
 def test_report_matches_current_predictions():
-    cases = load_cases()
-    report = evaluate(cases)
+    report = evaluate_golden()
     assert report == json.loads(REPORT.read_text(encoding="utf-8"))
     changed = [r for r in report["predictions"] if r[BASELINE] != r[CANDIDATE]]
     assert changed
@@ -33,14 +34,30 @@ def test_report_matches_current_predictions():
                for r in changed)
 
 
-@pytest.mark.parametrize("row,reason", [
-    ("1,billing,Duplicate ID", "Invalid ID"),
-    ("2,unknown,Help", "Unknown label"),
-    ("2,billing,  ", "Invalid ID or ticket"),
-    ("2,shipping,Track item", "all four categories"),
+def test_golden_dataset():
+    cases = load_cases()
+    assert len(cases) == len({c["id"] for c in cases}) == 24
+    assert Counter(c["label"] for c in cases) == {label: 6 for label in LABELS}
+
+
+@pytest.mark.parametrize(("field", "replacement", "reason"), [
+    ("expected_label", "label", "schema"),
+    ("G02,", "G01,", "duplicate ID"),
+    ("G02,", ",", "Missing"),
+    ("G02,", "G02,extra,", "column count"),
+    ("billing", "other", "Unknown label"),
+    ("billing", "shipping", "six cases"),
+    ("invoice", "statement", "Checksum"),
 ])
-def test_invalid_dataset(tmp_path, row, reason):
-    path = tmp_path / "tickets.csv"
-    path.write_text("id,label,text\n1,billing,Refund\n" + row, encoding="utf-8")
+def test_invalid_dataset(field, replacement, reason):
+    raw = DATA.read_bytes().replace(field.encode(), replacement.encode(), 1)
     with pytest.raises(ValueError, match=reason):
-        load_cases(path)
+        load_cases(Mock(read_bytes=lambda: raw))
+
+
+def test_normalized_duplicate():
+    raw = DATA.read_bytes()
+    lines = raw.splitlines()
+    lines[1] = b"G01,  WHEN   will the refund reach my card? ,billing"
+    with pytest.raises(ValueError, match="duplicate text"):
+        load_cases(Mock(read_bytes=lambda: b"\n".join(lines)))
