@@ -1,0 +1,29 @@
+# Python and test state
+/.venv/
+/venv/
+/env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+/.vscode/
+/.idea/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Local MLflow tracking
+/mlruns/
+/mlflow_runs/
+/mlartifacts/
+/mlflow.db*
+
+# Personal setup notes and repository links
+/*link*.txt
+/*github*.txt
+/*guide*.md
+/*guide*.txt
