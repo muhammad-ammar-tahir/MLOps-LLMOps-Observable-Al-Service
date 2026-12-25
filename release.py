@@ -49,7 +49,7 @@ def atomic_write(path, text):
         temp.unlink(missing_ok=True)
 
 
-def main(argv=None, reports=ROOT / "reports"):
+def main(argv=None, reports=ROOT / "reports", *, approval_path=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["check", "release"])
     parser.add_argument("version")
@@ -63,7 +63,7 @@ def main(argv=None, reports=ROOT / "reports"):
         if result["decision"] == "FAIL":
             return 1
         if args.action == "release":
-            atomic_write(approval.STATE, args.version + "\n")
+            atomic_write(approval_path or approval.STATE, args.version + "\n")
             print(f"Approved {args.version} for the next startup")
         return 0
     except Exception as exc:
