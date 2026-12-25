@@ -53,11 +53,12 @@ def main(argv=None, reports=ROOT / "reports"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["check", "release"])
     parser.add_argument("version")
+    parser.add_argument("--reports-dir", type=Path, default=reports)
     args = parser.parse_args(argv)
     try:
         result = gate(args.version)
         evidence = json.dumps(result, indent=2, allow_nan=False)
-        atomic_write(reports / f"gate-{args.version}.json", evidence + "\n")
+        atomic_write(args.reports_dir / f"gate-{args.version}.json", evidence + "\n")
         print(evidence)
         if result["decision"] == "FAIL":
             return 1
