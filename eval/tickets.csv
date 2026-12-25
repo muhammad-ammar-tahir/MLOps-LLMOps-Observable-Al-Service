@@ -1,0 +1,33 @@
+id,label,text
+B01,billing,Please send a copy of last month's invoice.
+B02,billing,Why was I charged twice for the same order?
+B03,billing,I need a refund for the missing parcel.
+B04,billing,How do I update my credit card?
+B05,billing,My payment was declined again.
+B06,billing,Cancel my subscription before renewal.
+B07,billing,The amount on my receipt is wrong.
+B08,billing,There is an unfamiliar charge on my statement.
+A01,account_access,I forgot my password
+A02,account_access,The sign-in page rejects my credentials.
+A03,account_access,My account is locked after three attempts.
+A04,account_access,I cannot log in to see my order.
+A05,account_access,My 2FA code has expired.
+A06,account_access,Please resend the reset link.
+A07,account_access,I lost my authenticator and cannot get in.
+A08,account_access,Can you unlock my profile?
+T01,technical_support,The app crashes when I open settings.
+T02,technical_support,The dashboard is unusually slow today.
+T03,technical_support,My screen freezes during setup.
+T04,technical_support,An error appears when uploading photos.
+T05,technical_support,The search bar is not working.
+T06,technical_support,The app crashes when I download an invoice.
+T07,technical_support,My files stopped syncing between devices.
+T08,technical_support,The server returns a timeout every morning.
+S01,shipping,Where is my package?
+S02,shipping,Can the courier leave it with a neighbor?
+S03,shipping,My tracking number has not updated.
+S04,shipping,When will my order arrive?
+S05,shipping,Please change my delivery address.
+S06,shipping,The parcel arrived damaged.
+S07,shipping,My replacement still hasn't arrived.
+S08,shipping,Has my laptop shipped yet?

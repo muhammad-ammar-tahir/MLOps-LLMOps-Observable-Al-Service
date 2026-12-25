@@ -1,0 +1,273 @@
+{
+  "count": 32,
+  "models": {
+    "1.0.0": {
+      "accuracy": 0.875,
+      "macro_f1": 0.8798611111111112,
+      "per_class": {
+        "billing": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1-score": 0.875,
+          "support": 8.0
+        },
+        "account_access": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1-score": 0.9333333333333333,
+          "support": 8.0
+        },
+        "technical_support": {
+          "precision": 0.7,
+          "recall": 0.875,
+          "f1-score": 0.7777777777777778,
+          "support": 8.0
+        },
+        "shipping": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1-score": 0.9333333333333333,
+          "support": 8.0
+        }
+      }
+    },
+    "1.1.0-rc.1": {
+      "accuracy": 0.65625,
+      "macro_f1": 0.5920833333333333,
+      "per_class": {
+        "billing": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1-score": 0.875,
+          "support": 8.0
+        },
+        "account_access": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 8.0
+        },
+        "technical_support": {
+          "precision": 0.4117647058823529,
+          "recall": 0.875,
+          "f1-score": 0.56,
+          "support": 8.0
+        },
+        "shipping": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1-score": 0.9333333333333333,
+          "support": 8.0
+        }
+      }
+    }
+  },
+  "candidate_minus_baseline": {
+    "accuracy": -0.21875,
+    "macro_f1": -0.2877777777777779
+  },
+  "regressions": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A08"
+  ],
+  "improvements": [],
+  "predictions": [
+    {
+      "id": "B01",
+      "expected": "billing",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "B02",
+      "expected": "billing",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "B03",
+      "expected": "billing",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "B04",
+      "expected": "billing",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "B05",
+      "expected": "billing",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "B06",
+      "expected": "billing",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "B07",
+      "expected": "billing",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "B08",
+      "expected": "billing",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "A01",
+      "expected": "account_access",
+      "1.0.0": "account_access",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "A02",
+      "expected": "account_access",
+      "1.0.0": "account_access",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "A03",
+      "expected": "account_access",
+      "1.0.0": "account_access",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "A04",
+      "expected": "account_access",
+      "1.0.0": "account_access",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "A05",
+      "expected": "account_access",
+      "1.0.0": "account_access",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "A06",
+      "expected": "account_access",
+      "1.0.0": "account_access",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "A07",
+      "expected": "account_access",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "A08",
+      "expected": "account_access",
+      "1.0.0": "account_access",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "T01",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "T02",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "T03",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "T04",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "T05",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "T06",
+      "expected": "technical_support",
+      "1.0.0": "billing",
+      "1.1.0-rc.1": "billing"
+    },
+    {
+      "id": "T07",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "T08",
+      "expected": "technical_support",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "S01",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    },
+    {
+      "id": "S02",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    },
+    {
+      "id": "S03",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    },
+    {
+      "id": "S04",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    },
+    {
+      "id": "S05",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    },
+    {
+      "id": "S06",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    },
+    {
+      "id": "S07",
+      "expected": "shipping",
+      "1.0.0": "technical_support",
+      "1.1.0-rc.1": "technical_support"
+    },
+    {
+      "id": "S08",
+      "expected": "shipping",
+      "1.0.0": "shipping",
+      "1.1.0-rc.1": "shipping"
+    }
+  ]
+}
